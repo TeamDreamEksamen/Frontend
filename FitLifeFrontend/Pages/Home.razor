@@ -1,0 +1,186 @@
+﻿@page "/"
+@inject NavigationManager Navigation
+
+<PageTitle>FitLife Fitness</PageTitle>
+
+<header class="public-header">
+    <a class="brand" href="/">FitLife</a>
+
+    <nav class="public-nav">
+        <a href="/hold">Hold</a>
+        <a href="#centre">Centre</a>
+        <a href="#fordele">Priser</a>
+        <a href="#faellesskab">Fællesskab</a>
+
+        <button class="btn btn-outline"
+                @onclick="GoToLogin">
+            Log ind
+        </button>
+
+        <button class="btn btn-primary"
+                @onclick="GoToRegister">
+            Bliv medlem
+        </button>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+
+        <div class="hero-content">
+            <p class="eyebrow">FITLIFE FITNESS</p>
+
+            <h1>Et smil ved døren.</h1>
+
+            <p>FitLife Fitness - Et fitnesscenter for alle.</p>
+
+            <div class="button-group">
+                <button class="btn btn-primary"
+                        @onclick="GoToRegister">
+                    Bliv medlem
+                </button>
+
+                <a class="btn btn-outline" href="/hold">
+                    Se holdene
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-illustration">
+            <div class="sun"></div>
+            <div class="hill hill-back"></div>
+            <div class="hill hill-front"></div>
+        </div>
+
+    </section>
+
+    <section class="stats" id="centre">
+        <div>
+            <h2>6</h2>
+            <p>CENTRE</p>
+        </div>
+
+        <div>
+            <h2>20+</h2>
+            <p>HOLD OM UGEN</p>
+        </div>
+
+        <div>
+            <h2>10+</h2>
+            <p>TRÆNERE</p>
+        </div>
+    </section>
+
+    <section class="benefits" id="fordele">
+
+        <h2>Det får du som medlem</h2>
+
+        <div class="benefit-grid">
+
+            <article class="benefit-card">
+
+                <div class="benefit-illustration training">
+                    <div class="training-head"></div>
+                    <div class="training-body"></div>
+                    <div class="barbell"></div>
+                </div>
+
+                <h3>Holdtræning</h3>
+
+                <p>
+                    Hver eneste uge tilbyder vi hold for alle.
+                    Du kan finde alt fra styrketræning til yoga,
+                    og vi sørger for, at der findes noget til
+                    enhver interesse.
+                </p>
+
+            </article>
+
+            <article class="benefit-card">
+
+                <div class="benefit-illustration personal">
+                    <div class="person person-one"></div>
+                    <div class="person person-two"></div>
+                </div>
+
+                <h3>Personlig træning</h3>
+
+                <p>
+                    Er du ved at genoptræne efter en skade,
+                    lidt usikker på hvordan du bedst skal komme
+                    i gang eller blot nysgerrig på ny viden om
+                    træning? Vores personlige trænere står altid klar.
+                </p>
+
+            </article>
+
+            <article class="benefit-card">
+
+                <div class="benefit-illustration digital">
+                    <div class="sun"></div>
+                    <div class="hill hill-back"></div>
+                    <div class="hill hill-front"></div>
+                </div>
+
+                <h3>Digitale programmer</h3>
+
+                <p>
+                    Med vores personlige trænere har vi udviklet
+                    en lang række digitale træningsprogrammer,
+                    så du er sikret de bedste forhold,
+                    selv hvis du ikke kan komme ned i et af
+                    vores fitnesscentre.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <section class="community" id="faellesskab">
+
+        <div>
+            <p class="eyebrow">FÆLLESSKAB</p>
+
+            <h2>Træn sammen.</h2>
+
+            <p>
+                Tilmeld dig åbne grupper, eller opret din egen
+                sammen med vennerne.
+                Deltag i udfordringer, byg gode vaner og
+                fejr fremgangen sammen.
+            </p>
+
+            <button class="btn btn-light"
+                    @onclick="GoToRegister">
+                Bliv en del af det
+            </button>
+        </div>
+
+        <div class="community-art">
+            <div class="arch"></div>
+            <div class="arch"></div>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <span class="brand">FitLife</span>
+    <span>KONTAKT · CENTRE · VILKÅR</span>
+</footer>
+
+@code {
+    private void GoToLogin()
+    {
+        Navigation.NavigateTo("/login");
+    }
+
+    private void GoToRegister()
+    {
+        Navigation.NavigateTo("/opret-medlem");
+    }
+}

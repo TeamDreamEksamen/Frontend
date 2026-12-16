@@ -1,0 +1,169 @@
+@page "/progression"
+@attribute [Authorize]
+@layout DashboardLayout
+
+@inject ProgressionService ProgressionService
+
+<PageTitle>Progression | FitLife</PageTitle>
+
+<section class="progression-page">
+
+    <p class="eyebrow">MIN TRÆNING</p>
+    <h1>Min progression</h1>
+
+    <p class="page-intro">
+        Følg din udvikling og registrer dine løft.
+    </p>
+
+    <div class="progression-grid">
+
+        <article class="dashboard-card">
+
+            <h2>Registrer et løft</h2>
+
+            <div class="progression-form">
+
+                <label>Øvelse</label>
+                <input @bind="newLog.Oevelse"
+                       placeholder="Eksempelvis bænkpres" />
+
+                <label>Vægt (kg)</label>
+                <input type="number"
+                       min="0"
+                       step="0.5"
+                       @bind="newLog.Vaegt" />
+
+                <label>Gentagelser</label>
+                <input type="number"
+                       min="1"
+                       @bind="newLog.Gentagelser" />
+
+                <label>Sæt</label>
+                <input type="number"
+                       min="1"
+                       @bind="newLog.Saet" />
+
+                <label>Dato</label>
+                <input type="date"
+                       @bind="newLog.Dato"
+                       @bind:format="yyyy-MM-dd" />
+
+                <button class="btn btn-primary"
+                        @onclick="SaveLog">
+                    Registrer løft
+                </button>
+
+            </div>
+
+        </article>
+
+        <article class="dashboard-card">
+
+            <h2>Mine registrerede løft</h2>
+
+            @if (loading)
+            {
+                <p>Henter træningsdata...</p>
+            }
+            else if (logs.Count == 0)
+            {
+                <p>Du har endnu ikke registreret nogen løft.</p>
+            }
+            else
+            {
+                @foreach (var log in logs.OrderByDescending(x => x.Dato))
+                {
+                    <div class="training-log">
+
+                        <strong>@log.Oevelse</strong>
+
+                        <span>
+                            @log.Vaegt kg ·
+                            @log.Saet sæt ·
+                            @log.Gentagelser gentagelser
+                        </span>
+
+                        <small>
+                            @log.Dato.ToString("dd/MM/yyyy")
+                        </small>
+
+                    </div>
+                }
+            }
+
+        </article>
+
+    </div>
+
+    @if (!string.IsNullOrEmpty(error))
+    {
+        <p class="form-error">@error</p>
+    }
+
+</section>
+
+@code {
+    [CascadingParameter]
+    public Task<AuthenticationState>? AuthenticationStateTask { get; set; }
+
+    private List<TraeningsLogDto> logs = new();
+    private OpretTraeningsLogDto newLog = new();
+
+    private string medlemId = "";
+    private string error = "";
+    private bool loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var state = await AuthenticationStateTask!;
+
+            medlemId = state.User.FindFirst("MedlemId")?.Value ?? "";
+
+            if (string.IsNullOrWhiteSpace(medlemId))
+            {
+                error = "Medlems-ID blev ikke fundet.";
+                return;
+            }
+
+            logs = await ProgressionService.GetLogsAsync(medlemId);
+        }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    private async Task SaveLog()
+    {
+        if (string.IsNullOrWhiteSpace(newLog.Oevelse)
+            || newLog.Gentagelser <= 0
+            || newLog.Saet <= 0
+            || newLog.Vaegt < 0)
+        {
+            error = "Udfyld alle felter korrekt.";
+            return;
+        }
+
+        try
+        {
+            error = "";
+
+            await ProgressionService.OpretLogAsync(
+                medlemId, newLog);
+
+            logs = await ProgressionService.GetLogsAsync(medlemId);
+
+            newLog = new OpretTraeningsLogDto();
+        }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+        }
+    }
+}

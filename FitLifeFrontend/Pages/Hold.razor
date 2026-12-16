@@ -1,0 +1,179 @@
+@page "/hold"
+@attribute [Authorize]
+@layout DashboardLayout
+
+@inject HoldService HoldService
+
+<PageTitle>Hold | FitLife</PageTitle>
+
+<section class="hold-page">
+
+    <p class="eyebrow">HOLDTRÆNING</p>
+
+    <h1>Find dit næste hold</h1>
+
+    <p class="page-intro">
+        Se kommende hold, og book din næste træning.
+    </p>
+
+    <div class="hold-filters">
+
+        <input placeholder="Søg efter hold..."
+               @bind="search" />
+
+        <select @bind="filter">
+            <option value="alle">Alle hold</option>
+            <option value="mine">Mine hold</option>
+        </select>
+
+    </div>
+
+    @if (loading)
+    {
+        <p>Henter hold...</p>
+    }
+    else if (!string.IsNullOrEmpty(error))
+    {
+        <p class="form-error">@error</p>
+    }
+    else
+    {
+        <div class="hold-grid">
+
+            @foreach (var hold in FilteredHold)
+            {
+                <article class="dashboard-card hold-card">
+
+                    <p class="eyebrow">
+                        @hold.StartTid.ToString("dddd dd/MM")
+                    </p>
+
+                    <h2>@hold.Navn</h2>
+
+                    <p>@hold.Beskrivelse</p>
+
+                    <div class="hold-details">
+
+                        <span>
+                            @hold.StartTid.ToString("HH:mm")
+                            -
+                            @hold.SlutTid.ToString("HH:mm")
+                        </span>
+
+                        <span>
+                            Instruktør: @hold.Instruktor
+                        </span>
+
+                        <span>
+                            @hold.AntalTilmeldte / @hold.Kapacitet
+                            tilmeldte
+                        </span>
+
+                    </div>
+
+                    @if (IsBooked(hold.Id))
+                    {
+                        <button class="btn btn-outline"
+                                @onclick="() => Cancel(hold.Id)">
+                            Afmeld hold
+                        </button>
+                    }
+                    else
+                    {
+                        <button class="btn btn-primary"
+                                @onclick="() => Book(hold.Id)">
+                            Book hold
+                        </button>
+                    }
+
+                </article>
+            }
+
+        </div>
+    }
+
+</section>
+
+@code {
+    private List<HoldDto> alleHold = new();
+    private List<HoldDto> mineHold = new();
+
+    private string search = "";
+    private string filter = "alle";
+    private string error = "";
+    private bool loading = true;
+
+    private IEnumerable<HoldDto> FilteredHold
+    {
+        get
+        {
+            var source = filter == "mine"
+                ? mineHold
+                : alleHold;
+
+            return source
+                .Where(h =>
+                    string.IsNullOrWhiteSpace(search)
+                    || h.Navn.Contains(
+                        search,
+                        StringComparison.OrdinalIgnoreCase))
+                .OrderBy(h => h.StartTid);
+        }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Load();
+    }
+
+    private async Task Load()
+    {
+        try
+        {
+            loading = true;
+            error = "";
+
+            alleHold = await HoldService.GetAlleHoldAsync();
+            mineHold = await HoldService.GetMineHoldAsync();
+        }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    private bool IsBooked(string holdId)
+    {
+        return mineHold.Any(h => h.Id == holdId);
+    }
+
+    private async Task Book(string holdId)
+    {
+        try
+        {
+            await HoldService.BookHoldAsync(holdId);
+            await Load();
+        }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+        }
+    }
+
+    private async Task Cancel(string holdId)
+    {
+        try
+        {
+            await HoldService.AfmeldHoldAsync(holdId);
+            await Load();
+        }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+        }
+    }
+}

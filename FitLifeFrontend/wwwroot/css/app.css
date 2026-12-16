@@ -1,0 +1,661 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+:root {
+    --green: #1e3b2e;
+    --green-medium: #507d61;
+    --green-light: #cbd8cf;
+    --background: #eeece8;
+    --white: #ffffff;
+    --black: #111111;
+    --border: #bdbdb9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--black);
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+h1, h2, h3, .brand, .auth-logo {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 400;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 13px 25px;
+    border-radius: 40px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid var(--black);
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+.btn-primary {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--black);
+}
+
+.btn-light {
+    background: var(--green-light);
+    color: white;
+    border-color: var(--green-light);
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 500;
+}
+
+/* HEADER */
+
+.public-header {
+    height: 85px;
+    padding: 0 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #222;
+}
+
+.brand {
+    font-size: 30px;
+}
+
+.public-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 14px;
+}
+
+.public-nav a:hover {
+    text-decoration: underline;
+}
+
+/* HERO */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    padding: 70px 4%;
+    min-height: 650px;
+}
+
+.hero-content h1 {
+    font-size: clamp(45px, 5vw, 75px);
+    margin: 20px 0;
+    line-height: 1.1;
+}
+
+.hero-content > p:not(.eyebrow) {
+    font-size: 16px;
+}
+
+.button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.hero-illustration {
+    height: 500px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #cbd5ce;
+}
+
+.sun {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--background);
+    right: 12%;
+    top: 15%;
+}
+
+.hill {
+    position: absolute;
+    width: 150%;
+    height: 50%;
+    left: -20%;
+    border-radius: 50% 50% 0 0;
+}
+
+.hill-back {
+    bottom: -8%;
+    background: var(--green-medium);
+    transform: rotate(3deg);
+}
+
+.hill-front {
+    bottom: -20%;
+    background: var(--green);
+    transform: rotate(-4deg);
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 45px 4%;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+}
+
+.stats h2 {
+    font-size: 34px;
+    margin: 0;
+}
+
+.stats p {
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* BENEFITS */
+
+.benefits {
+    padding: 45px 4% 65px;
+}
+
+.benefits > h2 {
+    font-size: 36px;
+    margin-bottom: 30px;
+}
+
+.benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.benefit-card {
+    background: white;
+    padding: 26px;
+    border-radius: 20px;
+    min-height: 430px;
+}
+
+.benefit-card h3 {
+    font-size: 25px;
+    margin: 20px 0 12px;
+}
+
+.benefit-card p {
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.benefit-illustration {
+    height: 210px;
+    border-radius: 15px;
+    background: #d8d8d4;
+    position: relative;
+    overflow: hidden;
+}
+
+/* TRAINING ILLUSTRATION */
+
+.training-head {
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    background: var(--green);
+    border-radius: 50%;
+    top: 25%;
+    left: calc(50% - 27px);
+}
+
+.training-body {
+    position: absolute;
+    width: 110px;
+    height: 100px;
+    background: var(--green);
+    border-radius: 60px 60px 0 0;
+    bottom: -15px;
+    left: calc(50% - 55px);
+}
+
+.barbell {
+    position: absolute;
+    height: 6px;
+    background: #111;
+    width: 65%;
+    top: 51%;
+    left: 17.5%;
+}
+
+.barbell::before,
+.barbell::after {
+    content: "";
+    position: absolute;
+    height: 30px;
+    width: 8px;
+    background: #111;
+    top: -12px;
+    border-radius: 3px;
+}
+
+.barbell::before {
+    left: 0;
+}
+
+.barbell::after {
+    right: 0;
+}
+
+/* PERSONAL TRAINING */
+
+.personal {
+    background: #b7c6bc;
+}
+
+.person {
+    position: absolute;
+    bottom: -5px;
+    width: 70px;
+    height: 100px;
+    border-radius: 50% 50% 0 0;
+}
+
+.person::before {
+    content: "";
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    top: -45px;
+    left: 15px;
+    background: inherit;
+}
+
+.person-one {
+    background: var(--green);
+    left: 22%;
+}
+
+.person-two {
+    background: #111;
+    right: 22%;
+}
+
+/* DIGITAL ILLUSTRATION */
+
+.digital {
+    background: #cbd5ce;
+}
+
+.digital .sun {
+    width: 55px;
+    height: 55px;
+}
+
+.digital .hill {
+    height: 60%;
+}
+
+/* COMMUNITY */
+
+.community {
+    margin: 0 4% 60px;
+    background: var(--green);
+    color: white;
+    border-radius: 20px;
+    padding: 50px 35px;
+    display: flex;
+    justify-content: space-between;
+    min-height: 300px;
+}
+
+.community h2 {
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.community p:not(.eyebrow) {
+    max-width: 600px;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.community .btn {
+    margin-top: 20px;
+}
+
+.community-art {
+    display: flex;
+    align-items: flex-end;
+    gap: 50px;
+    padding-right: 80px;
+}
+
+.arch {
+    width: 110px;
+    height: 140px;
+    border: 8px solid var(--background);
+    border-bottom: none;
+    border-radius: 60px 60px 0 0;
+}
+
+/* FOOTER */
+
+.footer {
+    border-top: 1px solid #333;
+    padding: 35px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.footer span:last-child {
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* AUTH PAGES */
+
+.auth-layout {
+    display: grid;
+    grid-template-columns: 49% 51%;
+    min-height: 100vh;
+}
+
+.auth-left {
+    background: var(--green);
+    color: white;
+    padding: 40px 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.auth-logo {
+    font-size: 38px;
+    font-weight: 500;
+}
+
+.auth-welcome h1 {
+    font-size: clamp(55px, 5vw, 85px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.auth-welcome p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.auth-slogan {
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--green-light);
+}
+
+.auth-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 7%;
+}
+
+.login-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+}
+
+.login-form h2,
+.register-prompt h2,
+.register-form h2 {
+    font-size: 36px;
+    margin: 0 0 30px;
+}
+
+.login-form form,
+.register-form form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-form label,
+.register-form label {
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+    font-weight: 500;
+}
+
+.login-form input,
+.register-form input,
+.register-form select {
+    width: 100%;
+    height: 58px;
+    background: white;
+    border: 1px solid #aaa;
+    border-radius: 14px;
+    padding: 0 18px;
+    margin-bottom: 25px;
+    outline: none;
+}
+
+.login-form input:focus,
+.register-form input:focus,
+.register-form select:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 2px #cbd8cf;
+}
+
+.auth-submit {
+    width: 100%;
+    height: 58px;
+    font-size: 17px;
+}
+
+.auth-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.forgot-password {
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.register-prompt p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.register-prompt .btn {
+    font-size: 17px;
+    padding: 16px 35px;
+}
+
+.register-form {
+    width: 100%;
+    max-width: 575px;
+}
+
+.register-form .eyebrow {
+    margin-bottom: 15px;
+}
+
+.register-form h2 {
+    margin-bottom: 30px;
+}
+
+.register-login-link {
+    margin-top: 22px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.register-login-link a {
+    text-decoration: underline;
+}
+
+.form-error {
+    color: #a52222;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0 0 20px;
+}
+
+/* LOADING */
+
+.loading-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-size: 22px;
+    color: var(--green);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .public-nav {
+        gap: 14px;
+    }
+
+    .login-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .auth-right {
+        padding: 40px;
+    }
+
+    .community-art {
+        padding-right: 0;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .public-header {
+        height: auto;
+        min-height: 75px;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .public-nav {
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 50px 20px;
+        gap: 35px;
+    }
+
+    .hero-illustration {
+        height: 330px;
+    }
+
+    .stats {
+        padding: 30px 20px;
+    }
+
+    .benefits {
+        padding: 35px 20px;
+    }
+
+    .benefit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .benefit-card {
+        min-height: auto;
+    }
+
+    .community {
+        margin: 20px;
+        flex-direction: column;
+    }
+
+    .community-art {
+        margin-top: 30px;
+    }
+
+    .footer {
+        padding: 25px 20px;
+    }
+
+    .auth-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-left {
+        min-height: 300px;
+        padding: 30px;
+    }
+
+    .auth-welcome h1 {
+        font-size: 50px;
+    }
+
+    .auth-welcome p {
+        font-size: 15px;
+    }
+
+    .auth-slogan {
+        margin-top: 35px;
+    }
+
+    .auth-right {
+        padding: 50px 25px;
+    }
+
+    .login-grid {
+        grid-template-columns: 1fr;
+    }
+}

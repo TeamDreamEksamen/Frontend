@@ -1,0 +1,38 @@
+@page "/oversigt"
+
+@using Microsoft.AspNetCore.Authorization
+@using System.Security.Claims
+
+@attribute [Authorize]
+@layout DashboardLayout
+
+<PageTitle>Oversigt | FitLife</PageTitle>
+
+<AuthorizeView>
+    <Authorized Context="context">
+        <section class="overview-welcome">
+
+            <p class="eyebrow">VELKOMMEN TIL FITLIFE</p>
+
+            <h1>Hej, @GetFirstName(context.User).</h1>
+
+            <p>
+                Velkommen til dit personlige FitLife-dashboard.
+            </p>
+
+        </section>
+
+    </Authorized>
+</AuthorizeView>
+
+@code {
+    private static string GetFirstName(ClaimsPrincipal user)
+    {
+        var fullName = user.Identity?.Name;
+
+        if (string.IsNullOrWhiteSpace(fullName))
+            return "medlem";
+
+        return fullName.Split(' ', StringSplitOptions.RemoveEmptyEntries)[0];
+    }
+}

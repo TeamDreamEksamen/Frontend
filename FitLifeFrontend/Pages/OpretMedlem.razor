@@ -1,0 +1,131 @@
+@page "/opret-medlem"
+
+@inject AuthService AuthService
+@inject NavigationManager Navigation
+
+<PageTitle>Bliv medlem | FitLife</PageTitle>
+
+<div class="auth-layout">
+
+    <aside class="auth-left">
+
+        <a href="/" class="auth-logo">FitLife</a>
+
+        <div class="auth-welcome">
+
+            <h1>
+                Velkommen<br />
+                til FitLife.
+            </h1>
+
+            <p>
+                Log ind for at se dine hold,
+                dit program og dit fællesskab.
+            </p>
+
+        </div>
+
+        <p class="auth-slogan">ET SMIL VED DØREN.</p>
+
+    </aside>
+
+    <main class="auth-right">
+
+        <div class="register-form">
+
+            <p class="eyebrow">
+                TRIN 2 · OPRET DIT MEDLEMSKAB
+            </p>
+
+            <h2>Opret dit medlemskab</h2>
+
+            <form @onsubmit="HandleRegister"
+                  @onsubmit:preventDefault>
+
+                <label for="fullname">NAVN</label>
+
+                <input id="fullname"
+                       type="text"
+                       placeholder="Fulde navn"
+                       autocomplete="name"
+                       minlength="2"
+                       maxlength="100"
+                       required
+                       @bind="model.FullName" />
+
+                <label for="register-email">E-MAIL</label>
+
+                <input id="register-email"
+                       type="email"
+                       placeholder="navn@mail.dk"
+                       autocomplete="email"
+                       required
+                       @bind="model.Email" />
+
+                <label for="register-password">ADGANGSKODE</label>
+
+                <input id="register-password"
+                       type="password"
+                       placeholder="Mindst 6 tegn"
+                       autocomplete="new-password"
+                       minlength="6"
+                       required
+                       @bind="model.Password" />
+
+                @if (!string.IsNullOrEmpty(errorMessage))
+                {
+                    <p class="form-error" role="alert">
+                        @errorMessage
+                    </p>
+                }
+
+                <button class="btn btn-primary auth-submit"
+                        type="submit"
+                        disabled="@isLoading">
+
+                    @(isLoading ? "Opretter medlem..." : "Bliv medlem")
+
+                </button>
+
+            </form>
+
+            <p class="register-login-link">
+                Allerede medlem?
+                <a href="/login">Log ind</a>
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+@code {
+    private RegisterDto model = new();
+    private string errorMessage = "";
+    private bool isLoading;
+
+    private async Task HandleRegister()
+    {
+        if (isLoading)
+            return;
+
+        isLoading = true;
+        errorMessage = "";
+
+        try
+        {
+            await AuthService.RegisterAsync(model);
+
+            Navigation.NavigateTo("/oversigt");
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+}
