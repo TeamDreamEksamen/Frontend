@@ -1,0 +1,95 @@
+@inherits LayoutComponentBase
+
+@using System.Security.Claims
+@using Microsoft.AspNetCore.Components.Authorization
+
+@inject AuthService AuthService
+@inject NavigationManager Navigation
+
+<div class="dashboard-layout">
+
+    <header class="dashboard-header">
+
+        <a href="/oversigt" class="dashboard-logo">
+            FitLife
+        </a>
+
+        <div class="dashboard-header-right">
+
+            <span class="dashboard-label">
+                Dashboard
+            </span>
+
+            <AuthorizeView>
+                <Authorized Context="context">
+                    <span class="dashboard-username">
+                        Hej, @GetFirstName(context.User)
+                    </span>
+                </Authorized>
+            </AuthorizeView>
+
+            
+            <div class="dashboard-user-icon">
+                <div class="user-head"></div>
+                <div class="user-body"></div>
+            </div>
+
+            <button class="dashboard-logout"
+                    @onclick="Logout">
+                Log ud
+            </button>
+
+        </div>
+
+    </header>
+
+    <nav class="dashboard-navigation">
+
+        <NavLink href="/oversigt"
+                 class="dashboard-nav-link">
+            Oversigt
+        </NavLink>
+
+        <NavLink href="/medlemsprofil"
+                 class="dashboard-nav-link">
+            Profil
+        </NavLink>
+
+        <NavLink href="/progression"
+                 class="dashboard-nav-link">
+            Progression
+        </NavLink>
+
+        <NavLink href="/hold"
+                 class="dashboard-nav-link">
+            Hold
+        </NavLink>
+
+    </nav>
+
+    <main class="dashboard-content">
+
+        @Body
+
+    </main>
+
+</div>
+
+@code {
+    private static string GetFirstName(ClaimsPrincipal user)
+    {
+        var fullName = user.Identity?.Name;
+
+        if (string.IsNullOrWhiteSpace(fullName))
+            return "medlem";
+
+        return fullName.Split(' ', StringSplitOptions.RemoveEmptyEntries)[0];
+    }
+
+    private async Task Logout()
+    {
+        await AuthService.LogoutAsync();
+
+        Navigation.NavigateTo("/login");
+    }
+}

@@ -1,0 +1,167 @@
+.dashboard-layout {
+    min-height: 100vh;
+    background: #eeece8;
+    color: #111;
+}
+
+/* HEADER */
+
+.dashboard-header {
+    height: 88px;
+    padding: 0 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #222;
+}
+
+.dashboard-logo {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 30px;
+    text-decoration: none;
+    color: #111;
+}
+
+.dashboard-header-right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.dashboard-label,
+.dashboard-username {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* USER ICON */
+
+.dashboard-user-icon {
+    width: 40px;
+    height: 40px;
+    position: relative;
+}
+
+.user-head {
+    width: 16px;
+    height: 16px;
+    background: #cbd8cf;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px;
+    left: 12px;
+}
+
+.user-body {
+    width: 30px;
+    height: 15px;
+    background: #cbd8cf;
+    border-radius: 50% 50% 30% 30%;
+    position: absolute;
+    bottom: 2px;
+    left: 5px;
+}
+
+.dashboard-logout {
+    background: transparent;
+    border: 1px solid #aaa;
+    border-radius: 25px;
+    padding: 9px 18px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.dashboard-logout:hover {
+    background: #1e3b2e;
+    color: white;
+}
+
+/* NAVIGATION */
+
+.dashboard-navigation {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 22px 4%;
+    flex-wrap: wrap;
+}
+
+.dashboard-nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border: 1px solid #bdbdb9;
+    border-radius: 30px;
+    background: transparent;
+    color: #111;
+    font-size: 15px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.dashboard-nav-link:hover {
+    border-color: #1e3b2e;
+}
+
+.dashboard-nav-link.active {
+    background: #1e3b2e;
+    border-color: #1e3b2e;
+    color: white;
+}
+
+/* CONTENT */
+
+.dashboard-content {
+    padding: 20px 4% 70px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .dashboard-header {
+        height: auto;
+        min-height: 80px;
+        padding: 20px;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .dashboard-header-right {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .dashboard-label {
+        display: none;
+    }
+
+    .dashboard-navigation {
+        padding: 20px;
+        gap: 8px;
+    }
+
+    .dashboard-nav-link {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+
+    .dashboard-content {
+        padding: 20px;
+    }
+}
+.overview-welcome {
+    margin-top: 35px;
+}
+
+.overview-welcome h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(40px, 5vw, 65px);
+    font-weight: 400;
+    margin: 15px 0;
+}
+
+.overview-welcome > p:last-child {
+    font-size: 17px;
+}

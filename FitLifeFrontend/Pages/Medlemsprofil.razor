@@ -1,0 +1,161 @@
+@page "/medlemsprofil"
+@attribute [Authorize]
+@layout DashboardLayout
+
+@using System.Security.Claims
+@inject MedlemskabService MedlemskabService
+
+<PageTitle>Medlemsprofil | FitLife</PageTitle>
+
+<section class="profile-page">
+
+    <p class="eyebrow">MIN PROFIL</p>
+    <h1>Medlemsprofil</h1>
+
+    @if (loading)
+    {
+        <p>Henter medlemsoplysninger...</p>
+    }
+    else if (!string.IsNullOrEmpty(error))
+    {
+        <p class="form-error">@error</p>
+    }
+    else if (medlem == null)
+    {
+        <p>Der blev ikke fundet en medlemsprofil.</p>
+    }
+    else
+    {
+        <div class="profile-grid">
+
+            <article class="dashboard-card">
+
+                <h2>Personlige oplysninger</h2>
+
+                <div class="profile-field">
+                    <span>Navn</span>
+                    <strong>@medlem.Navn</strong>
+                </div>
+
+                <div class="profile-field">
+                    <span>E-mail</span>
+                    <strong>@medlem.Email</strong>
+                </div>
+
+                <div class="profile-field">
+                    <span>Telefon</span>
+                    <strong>@medlem.Telefon</strong>
+                </div>
+
+                <button class="btn btn-primary"
+                        @onclick="ToggleEdit">
+                    @(editing ? "Annuller" : "Rediger oplysninger")
+                </button>
+
+                @if (editing)
+                {
+                    <div class="profile-edit">
+
+                        <label>Navn</label>
+                        <input @bind="medlem.Navn" />
+
+                        <label>Telefon</label>
+                        <input @bind="medlem.Telefon" />
+
+                        <button class="btn btn-primary"
+                                @onclick="Save">
+                            Gem ændringer
+                        </button>
+
+                    </div>
+                }
+
+            </article>
+
+            <article class="dashboard-card">
+
+                <h2>Mit medlemskab</h2>
+
+                <div class="profile-field">
+                    <span>Medlemskabstype</span>
+                    <strong>@medlem.Medlemskabstype</strong>
+                </div>
+
+                <div class="profile-field">
+                    <span>Status</span>
+                    <strong>@medlem.Status</strong>
+                </div>
+
+                <div class="profile-field">
+                    <span>Medlemsnummer</span>
+                    <strong>@medlem.MedlemId</strong>
+                </div>
+
+            </article>
+
+        </div>
+    }
+
+</section>
+
+@code {
+    [CascadingParameter]
+    public Task<AuthenticationState>? AuthenticationStateTask { get; set; }
+
+    private MedlemskabDto? medlem;
+    private string medlemId = "";
+    private string error = "";
+    private bool loading = true;
+    private bool editing;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var state = await AuthenticationStateTask!;
+
+            medlemId = state.User.FindFirst("MedlemId")?.Value ?? "";
+
+            if (string.IsNullOrWhiteSpace(medlemId))
+            {
+                error = "Medlems-ID blev ikke fundet.";
+                return;
+            }
+
+            medlem = await MedlemskabService.GetMedlemAsync(medlemId);
+        }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    private void ToggleEdit()
+    {
+        editing = !editing;
+    }
+
+    private async Task Save()
+    {
+        if (medlem == null)
+            return;
+
+        try
+        {
+            error = "";
+
+            await MedlemskabService.OpdaterMedlemAsync(
+                medlemId, medlem);
+
+            editing = false;
+        }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+        }
+    }
+}
