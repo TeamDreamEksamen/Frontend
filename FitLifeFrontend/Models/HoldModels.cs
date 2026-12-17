@@ -1,9 +1,14 @@
+using System.Text.Json.Serialization;
 namespace FitLifeFrontend.Models;
 
 public class HoldDto
 {
+    [JsonPropertyName("holdId")]
     public string Id { get; set; } = "";
+    
+    [JsonPropertyName("holdNavn")]
     public string Navn { get; set; } = "";
+    
     public string Beskrivelse { get; set; } = "";
     public string Instruktor { get; set; } = "";
     public DateTime StartTid { get; set; }
