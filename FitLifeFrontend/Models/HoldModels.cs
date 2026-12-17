@@ -15,7 +15,7 @@ public class HoldDto
     public DateTime SlutTid { get; set; }
     public int Kapacitet { get; set; }
     public int AntalTilmeldte { get; set; }
-    public string Status { get; set; } = "";
+    public int Status { get; set; } 
 }
 
 public class BookingRequest

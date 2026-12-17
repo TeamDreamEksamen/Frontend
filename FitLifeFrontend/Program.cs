@@ -26,5 +26,10 @@ builder.Services.AddScoped<AuthenticationStateProvider>(sp =>
 
 // Services
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<ApiService>();
+builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<HoldService>();
+builder.Services.AddScoped<MedlemskabService>();
+builder.Services.AddScoped<ProgressionService>();
 
 await builder.Build().RunAsync();
